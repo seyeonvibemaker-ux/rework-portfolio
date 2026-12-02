@@ -498,3 +498,5 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offse
 /* 가격표: 편수를 잘 보이게 */
 .pm-fmt__unit{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:6px;background:var(--ink);color:var(--cream-hi);font-weight:800;font-size:17px;}
 .pm-fmt__sub{margin-top:6px;color:var(--muted);font-size:14px;}
+
+.site-foot__ko{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:13px;color:var(--on-black-muted);margin-left:6px;}

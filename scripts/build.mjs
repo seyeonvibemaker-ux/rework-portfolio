@@ -8,10 +8,16 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://reworkstudio.net';
 const BRAND = 'RE:WORK STUDIO';
+// 검색용 한글 상호 — 사람들은 "리워크스튜디오"(붙여서)로 검색한다. 제목·본문·구조화 데이터에 함께 노출한다.
+const BRAND_KO = '리워크스튜디오';
+const BRAND_FULL = `${BRAND_KO} ${BRAND}`;
+const BRAND_DESC = '리워크스튜디오(RE:WORK STUDIO)는 코치·상담사·원장님 같은 전문직과 1인 대표님을 위한 SNS 콘텐츠 기획·제작 스튜디오입니다. 대표님 이야기를 인터뷰해 릴스·영상 대본, 촬영, 편집까지 만들어 문의가 오는 SNS를 만듭니다.';
 const AUTHOR = '정세연';
 const KAKAO = 'https://pf.kakao.com/_xdxjbCX';
 const INSTA = 'https://www.instagram.com/rework_studio99/';
 const NAVER_BLOG = 'https://blog.naver.com/rework_studio';
+const YOUTUBE = 'https://www.youtube.com/@%EB%A6%AC%EC%9B%8C%ED%81%AC%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4';
+const THREADS = 'https://www.threads.com/@rework_studio99';
 const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Gothic+A1:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;700&display=swap';
 const ANALYTICS = "<!-- analytics -->\n<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>\n<script defer src=\"/_vercel/insights/script.js\"></script>\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-SNV7HETFL5\"></script>\n<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SNV7HETFL5');</script>";
 
@@ -146,7 +152,7 @@ function head({ title, description, path, type = 'website', image = '/images/og-
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${type}">
-<meta property="og:site_name" content="${BRAND}">
+<meta property="og:site_name" content="${BRAND_FULL}">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -154,12 +160,16 @@ function head({ title, description, path, type = 'website', image = '/images/og-
 <meta property="og:image" content="${SITE}${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${BRAND_FULL}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F0F0F">
 <meta name="google-site-verification" content="v3fNLwtkdVQPlgarLbiVW8clAr4Ra_K3E5ATx12H4wE">
 <meta name="naver-site-verification" content="1fd86cd4a57c1fd9f72b173e4379241b2b30e0e6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="${BRAND} 블로그" href="${SITE}/insights/feed.xml">
+<link rel="icon" href="/images/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<meta name="application-name" content="${BRAND_KO}">
+<link rel="alternate" type="application/rss+xml" title="${BRAND_KO} 블로그" href="${SITE}/insights/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
@@ -175,7 +185,7 @@ function nav(active = '') {
   const links = MENU.map(([h, l, k]) => `<a href="${h}"${active === k ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   return `<header class="site-nav" id="site-nav">
   <div class="site-nav__in">
-    <a class="site-nav__logo" href="/" aria-label="${BRAND} 홈">RE:WORK<span>STUDIO</span></a>
+    <a class="site-nav__logo" href="/" aria-label="${BRAND_FULL} 홈">RE:WORK<span>STUDIO</span></a>
     <nav class="site-nav__links" aria-label="주요 메뉴">${links}</nav>
     <a class="site-nav__cta" href="/lead">무료 계정 분석</a>
     <button class="site-nav__toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav-panel"><span></span><span></span></button>
@@ -190,8 +200,8 @@ function footer() {
   <div class="wrap">
     <div class="site-foot__top">
       <div>
-        <div class="site-foot__brand">RE:WORK STUDIO</div>
-        <p class="site-foot__desc">전문직과 1인 대표님을 위한 <br>SNS 콘텐츠 기획·제작 스튜디오</p>
+        <div class="site-foot__brand">RE:WORK STUDIO <span class="site-foot__ko">리워크스튜디오</span></div>
+        <p class="site-foot__desc">리워크스튜디오 · 전문직과 1인 대표님을 위한 <br>SNS 콘텐츠 기획·제작 스튜디오</p>
       </div>
       <nav class="site-foot__links" aria-label="하단 메뉴">
         <a href="/about">회사 소개</a><a href="/services">서비스</a><a href="/portfolio">포트폴리오</a><a href="/insights">블로그</a><a href="/lead">무료 계정 분석</a>
@@ -200,11 +210,13 @@ function footer() {
         <a href="${INSTA}" target="_blank" rel="noopener">인스타그램</a>
         <a href="${KAKAO}" target="_blank" rel="noopener">카카오톡 채널</a>
         <a href="${NAVER_BLOG}" target="_blank" rel="noopener">네이버 블로그</a>
+        <a href="${YOUTUBE}" target="_blank" rel="noopener">유튜브</a>
+        <a href="${THREADS}" target="_blank" rel="noopener">스레드</a>
       </div>
     </div>
     <div class="site-foot__bottom">
       <span>대표 정세연 · <a href="tel:01037275522">010-3727-5522</a> · <a href="mailto:rework_studio@naver.com">rework_studio@naver.com</a></span>
-      <span><a class="site-foot__privacy" href="/privacy">개인정보처리방침</a> · © 2026 RE:WORK STUDIO</span>
+      <span><a class="site-foot__privacy" href="/privacy">개인정보처리방침</a> · © 2026 리워크스튜디오 RE:WORK STUDIO</span>
     </div>
   </div>
 </footer>`;
@@ -256,27 +268,31 @@ const proof = (url, img, stat, who) => `<a class="proof-card" href="${url}" targ
 const ORG = {
   '@type': 'ProfessionalService',
   '@id': `${SITE}/#org`,
-  name: BRAND,
-  alternateName: ['리워크 스튜디오', 'RE:WORK'],
+  name: BRAND_KO,
+  alternateName: [BRAND, '리워크 스튜디오', 'RE:WORK', 'REWORK STUDIO', 'reworkstudio', '리워크'],
+  legalName: BRAND_KO,
   url: `${SITE}/`,
   image: `${SITE}/images/og-default.png`,
-  logo: `${SITE}/favicon.svg`,
-  description: '전문직과 1인 대표님을 위한 SNS 콘텐츠 기획·제작 스튜디오. 대표님 이야기를 인터뷰해 릴스 대본, 촬영, 편집까지 만들어 문의가 오는 SNS를 만듭니다.',
+  logo: { '@type': 'ImageObject', url: `${SITE}/images/logo.png`, width: 1080, height: 1080 },
+  description: BRAND_DESC,
+  slogan: '대화하고, 알아가고, 하시는 일을 이해한 다음에 콘텐츠를 만들어요.',
+  knowsAbout: ['SNS 콘텐츠 기획', '인스타그램 릴스 제작', '숏폼 영상', '퍼스널 브랜딩', '스토리 브랜딩', '전문직 마케팅', '1인 사업가 브랜딩'],
   email: 'rework_studio@naver.com',
   telephone: '+82-10-3727-5522',
   areaServed: 'KR',
   founder: { '@id': `${SITE}/#founder` },
-  sameAs: [INSTA, NAVER_BLOG, KAKAO],
+  sameAs: [INSTA, YOUTUBE, THREADS, NAVER_BLOG, KAKAO],
 };
 const PERSON = {
   '@type': 'Person',
   '@id': `${SITE}/#founder`,
   name: AUTHOR,
-  jobTitle: 'RE:WORK STUDIO 대표',
+  alternateName: '리워크스튜디오 정세연',
+  jobTitle: '리워크스튜디오(RE:WORK STUDIO) 대표',
   description: 'LH공사에서 16년 넘게 도시계획 일을 했고, 책을 쓰고 온라인 쇼핑몰과 창업을 거쳐 지금은 대표님들의 이야기를 SNS 콘텐츠로 만듭니다.',
   worksFor: { '@id': `${SITE}/#org` },
   url: `${SITE}/about`,
-  sameAs: [INSTA],
+  sameAs: [INSTA, YOUTUBE, THREADS],
 };
 const page = (o, body) => `${head(o)}
 <body class="page ${o.cls || ''}">
@@ -313,9 +329,9 @@ const card = (p) => `<a class="post-card" href="${p.path}">
 // 레퍼런스: sive.rs, austinkleon.com — 1인칭 자기소개로 시작, 블록 대신 이어지는 글, 연락은 한 문장으로.
 {
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebSite', '@id': `${SITE}/#website`, name: BRAND, url: `${SITE}/`, inLanguage: 'ko-KR', publisher: { '@id': `${SITE}/#org` } },
+    { '@type': 'WebSite', '@id': `${SITE}/#website`, name: BRAND_KO, alternateName: [BRAND, '리워크 스튜디오', 'reworkstudio.net'], url: `${SITE}/`, inLanguage: 'ko-KR', publisher: { '@id': `${SITE}/#org` } },
     ORG, PERSON ] };
-  write('index.html', page({ title: `${BRAND} | 정세연`, description: '안녕하세요, 정세연입니다. 대표님과 대화하고, 알아가고, 하시는 일을 이해한 다음에 콘텐츠를 만들어요.', path: '/', extra: jsonld(ld), cls: 'page--home page--letter', active: 'home' }, `
+  write('index.html', page({ title: `${BRAND_KO} ${BRAND} | 전문직·1인 대표님 SNS 콘텐츠 기획·제작`, description: '리워크스튜디오 대표 정세연입니다. 코치·상담사·원장님과 대화하고 하시는 일을 이해한 다음, 릴스와 영상 콘텐츠를 기획하고 만들어요.', path: '/', extra: jsonld(ld), cls: 'page--home page--letter', active: 'home' }, `
 <section class="letter">
   <div class="letter__in">
     <p class="story-hello" id="story-hello" hidden></p>
@@ -332,7 +348,7 @@ const card = (p) => `<a class="post-card" href="${p.path}">
 
     <div class="letter__now">
       <h2 class="letter__label">요즘은</h2>
-      <p>대표님, 상담사, 원장님, 코치님들과 이야기를 나누고 <br>그 이야기를 릴스와 영상으로 만들고 있어요.</p>
+      <p>리워크스튜디오에서 대표님, 상담사, 원장님, 코치님들과 이야기를 나누고 <br>그 이야기를 릴스와 영상으로 만들고 있어요.</p>
     </div>
 
     ${posts.length ? `<div class="letter__now">
@@ -343,7 +359,7 @@ const card = (p) => `<a class="post-card" href="${p.path}">
     <div class="letter__end">
       <p>대표님 이야기도 듣고 싶어요. <br>정리되지 않은 상태 그대로 괜찮아요.</p>
       <p><a href="${KAKAO}" target="_blank" rel="noopener">카카오톡으로 편하게 말 걸어 주세요</a>. 제가 직접 답변드릴게요. <br>계정부터 봐 드리길 원하시면 <a href="/lead">무료 계정 분석</a>을 신청해 주셔도 좋아요.</p>
-      <p class="letter__sign">정세연 <span>RE:WORK STUDIO</span></p>
+      <p class="letter__sign">정세연 <span>리워크스튜디오 RE:WORK STUDIO 대표</span></p>
     </div>
 
   </div>
@@ -353,8 +369,15 @@ const card = (p) => `<a class="post-card" href="${p.path}">
 }
 
 // ---------- 회사 소개 ----------
-write('about/index.html', page({ title: `회사 소개 | ${BRAND}`, description: 'RE:WORK STUDIO는 전문직과 1인 대표님을 위한 SNS 콘텐츠 기획·제작 스튜디오예요. 대표 정세연과 함께한 브랜드를 소개합니다.', path: '/about', extra: jsonld({ '@context': 'https://schema.org', '@graph': [ORG, PERSON] }), cls: 'page--sub', active: 'about' }, `
-${subHero('회사 소개', '전문직과 1인 대표님 중, 실력은 있는데 SNS에서 잘 알려지지 않은 분들과 일해요.')}
+// 브랜드 검색·AI 검색용: "리워크스튜디오는 무엇인가"에 바로 답하는 문답
+const BRAND_FAQ = [
+  { q: '리워크스튜디오는 어떤 회사인가요?', a: '리워크스튜디오(RE:WORK STUDIO)는 코치, 상담사, 학원·어린이집·필라테스 원장님 같은 전문직과 1인 대표님을 위한 SNS 콘텐츠 기획·제작 스튜디오예요. 대표님 이야기를 듣고 릴스와 영상 콘텐츠를 기획, 촬영, 편집해요.' },
+  { q: '리워크스튜디오 대표는 누구인가요?', a: '정세연 대표예요. LH공사에서 16년 넘게 도시계획 일을 했고, 책을 쓰고 온라인 쇼핑몰과 창업을 거쳐 지금은 대표님들의 이야기를 SNS 콘텐츠로 만들어요.' },
+  { q: '리워크스튜디오는 무엇을 만들어 주나요?', a: '숫폼(릴스 8편)과 롱폼(10분 내외 영상 4편)을 만들어요. 인터뷰, 대본, 촬영 가이드 또는 방문 촬영, 편집, 월간 리포트까지 함께 해요. 가격은 서비스 페이지에 있어요.' },
+  { q: '리워크스튜디오에는 어떻게 문의하나요?', a: '홈페이지(reworkstudio.net)에서 무료 계정 분석을 신청하시거나, 카카오톡 채널과 인스타그램(@rework_studio99) DM으로 편하게 물어보시면 돼요.' },
+];
+write('about/index.html', page({ title: `회사 소개 | ${BRAND_FULL}`, description: '리워크스튜디오(RE:WORK STUDIO)는 전문직과 1인 대표님을 위한 SNS 콘텐츠 기획·제작 스튜디오예요. 대표 정세연과 함께한 브랜드를 소개합니다.', path: '/about', extra: jsonld({ '@context': 'https://schema.org', '@graph': [ { '@type': 'AboutPage', '@id': `${SITE}/about#page`, url: `${SITE}/about`, name: `회사 소개 | ${BRAND_FULL}`, about: { '@id': `${SITE}/#org` }, inLanguage: 'ko-KR' }, ORG, PERSON, { '@type': 'FAQPage', mainEntity: BRAND_FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } ] }), cls: 'page--sub', active: 'about' }, `
+${subHero('회사 소개', '리워크스튜디오는 전문직과 1인 대표님을 위한 SNS 콘텐츠 기획·제작 스튜디오예요. 실력은 있는데 SNS에서 잘 알려지지 않은 분들과 일해요.')}
 
 <section class="chapter">
   <div class="wrap">
@@ -385,7 +408,7 @@ ${subHero('회사 소개', '전문직과 1인 대표님 중, 실력은 있는데
         <p>회사를 나와서는 하나씩 부딪혀 봤어요. <br>책을 썼고, 저를 알리고 싶어서 SNS를 붙잡고 여러 번 시도했어요. <br>온라인 쇼핑몰을 몇 곳 운영하면서 온라인 시장을 배웠고, <br>힐링 스튜디오를 열었다가 문을 닫기도 했어요.</p>
         <p>이 경험들을 어떻게 이어야 할지 오래 고민했어요. <br>그런데 돌아보니, 허투루 보낸 날은 하루도 없었더라고요.</p>
         <p>지금은 대표님들과 이야기를 나누고, 그 이야기를 콘텐츠로 만들어요. <br>잘하고, 좋아하고, 결과까지 나는 일을 이제야 찾은 것 같아요.</p>
-        <p class="founder-story__sign">정세연 <span>RE:WORK STUDIO 대표</span></p>
+        <p class="founder-story__sign">정세연 <span>리워크스튜디오 RE:WORK STUDIO 대표</span></p>
       </div>
     </div>
   </div>
@@ -400,12 +423,21 @@ ${subHero('회사 소개', '전문직과 1인 대표님 중, 실력은 있는데
 
 <section class="chapter">
   <div class="wrap">
+    ${secHead('자주 묻는 질문', '리워크스튜디오가 궁금하신가요')}
+    ${faqList(BRAND_FAQ)}
+  </div>
+</section>
+
+<section class="chapter chapter--dim">
+  <div class="wrap">
     <div class="eyebrow eyebrow--ko">연락처</div>
     <ul class="contact-list">
       <li><b>전화</b><a href="tel:01037275522">010-3727-5522</a></li>
       <li><b>이메일</b><a href="mailto:rework_studio@naver.com">rework_studio@naver.com</a></li>
       <li><b>인스타그램</b><a href="${INSTA}" target="_blank" rel="noopener">@rework_studio99</a></li>
       <li><b>카카오톡</b><a href="${KAKAO}" target="_blank" rel="noopener">채널 추가하기</a></li>
+      <li><b>유튜브</b><a href="${YOUTUBE}" target="_blank" rel="noopener">리워크스튜디오</a></li>
+      <li><b>스레드</b><a href="${THREADS}" target="_blank" rel="noopener">@rework_studio99</a></li>
     </ul>
   </div>
 </section>
@@ -420,7 +452,7 @@ ${finalCta()}
     { '@type': 'Service', name: '인스타 릴스 콘텐츠 제작', provider: { '@id': `${SITE}/#org` }, areaServed: 'KR', offers },
     { '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     ORG ] };
-  write('services/index.html', page({ title: `서비스와 가격 | 숏폼·롱폼 100·220·300만원 | ${BRAND}`, description: '숏폼(릴스 8편)과 롱폼(10분 내외 4편)을 같은 가격으로. 직접 촬영 100만원, 인터뷰 촬영 220만원, 현장·특수 촬영 300만원(VAT 별도). 진행 순서와 자주 묻는 질문.', path: '/services', extra: jsonld(ld), cls: 'page--sub', active: 'services' }, `
+  write('services/index.html', page({ title: `서비스와 가격 | 숏폼·롱폼 100·220·300만원 | ${BRAND_FULL}`, description: '숏폼(릴스 8편)과 롱폼(10분 내외 4편)을 같은 가격으로. 직접 촬영 100만원, 인터뷰 촬영 220만원, 현장·특수 촬영 300만원(VAT 별도). 진행 순서와 자주 묻는 질문.', path: '/services', extra: jsonld(ld), cls: 'page--sub', active: 'services' }, `
 ${subHero('서비스와 가격', '촬영 방식과 형식(숏폼·롱폼)을 고르시면, 기획부터 편집까지 함께 해요.')}
 
 <section class="chapter">
@@ -460,7 +492,7 @@ ${finalCta('어떤 구성이 맞을지 모르겠다면, 무료 분석부터 받�
 // ---------- 포트폴리오 ----------
 {
   const cases = readFileSync(join(ROOT, 'content', 'partials', 'work-cases.html'), 'utf8');
-  write('portfolio/index.html', page({ title: `포트폴리오 | 광고 없이 만든 인스타 콘텐츠 | ${BRAND}`, description: '부모교육 코치, 어린이집 원장, 부부관계 상담가, 아동 미술치료 대표님과 만든 릴스·카드뉴스. 광고 없이 누적 조회수 200만+.', path: '/portfolio', extra: jsonld({ '@context': 'https://schema.org', '@graph': [ORG] }), cls: 'page--sub page--work', active: 'portfolio' }, `
+  write('portfolio/index.html', page({ title: `포트폴리오 | 광고 없이 만든 인스타 콘텐츠 | ${BRAND_FULL}`, description: '부모교육 코치, 어린이집 원장, 부부관계 상담가, 아동 미술치료 대표님과 만든 릴스·카드뉴스. 광고 없이 누적 조회수 200만+.', path: '/portfolio', extra: jsonld({ '@context': 'https://schema.org', '@graph': [ORG] }), cls: 'page--sub page--work', active: 'portfolio' }, `
 ${subHero('포트폴리오', '단순 조회수가 아니라, <br>팬이 생기고 실제 매출로 이어지는 <br>콘텐츠를 만듭니다.')}
 
 <section class="chapter">
@@ -498,7 +530,7 @@ for (const p of posts) {
       ORG, PERSON,
     ],
   };
-  write(`insights/${p.slug}/index.html`, page({ title: `${p.title} | ${BRAND}`, description: p.description, path: p.path, type: 'article', image, cls: 'page--article', active: 'insights',
+  write(`insights/${p.slug}/index.html`, page({ title: `${p.title} | ${BRAND_KO}`, description: p.description, path: p.path, type: 'article', image, cls: 'page--article', active: 'insights',
     extra: `<meta property="article:published_time" content="${p.date}">\n<meta property="article:section" content="${esc(p.category)}">\n${jsonld(ld)}` }, `
 <article class="article">
   <header class="article__head">
@@ -535,7 +567,7 @@ ${ctaBand()}
 }
 
 // ---------- 개인정보처리방침 ----------
-write('privacy/index.html', page({ title: `개인정보처리방침 | ${BRAND}`, description: 'RE:WORK STUDIO 개인정보처리방침. 무료 계정 분석 신청서와 홈페이지 방문 분석에서 처리하는 개인정보 항목, 목적, 보관 기간, 위탁, 국외 이전, 이용자 권리를 안내합니다.', path: '/privacy', cls: 'page--article', active: '' }, `
+write('privacy/index.html', page({ title: `개인정보처리방침 | ${BRAND_FULL}`, description: 'RE:WORK STUDIO 개인정보처리방침. 무료 계정 분석 신청서와 홈페이지 방문 분석에서 처리하는 개인정보 항목, 목적, 보관 기간, 위탁, 국외 이전, 이용자 권리를 안내합니다.', path: '/privacy', cls: 'page--article', active: '' }, `
 <article class="article">
   <header class="article__head">
     <div class="wrap wrap--narrow">
@@ -553,7 +585,7 @@ ${readFileSync(join(ROOT, 'content', 'partials', 'privacy.html'), 'utf8')}
 `));
 
 // ---------- 블로그 목록 ----------
-write('insights/index.html', page({ title: `블로그 | 콘텐츠·브랜딩 고민을 쉽게 풀어 드려요 | ${BRAND}`, description: '코치·상담사·원장님의 인스타·브랜딩 고민을 쉬운 말로 풀어 드려요. 연구와 공식 자료를 근거로, 바로 해 볼 수 있는 방법만 담았어요.', path: '/insights', cls: 'page--sub', active: 'insights',
+write('insights/index.html', page({ title: `블로그 | 콘텐츠·브랜딩 고민을 쉽게 풀어 드려요 | ${BRAND_FULL}`, description: '코치·상담사·원장님의 인스타·브랜딩 고민을 쉬운 말로 풀어 드려요. 연구와 공식 자료를 근거로, 바로 해 볼 수 있는 방법만 담았어요.', path: '/insights', cls: 'page--sub', active: 'insights',
   extra: jsonld({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'Blog', '@id': `${SITE}/insights#blog`, name: `${BRAND} 블로그`, url: `${SITE}/insights`, inLanguage: 'ko-KR', publisher: { '@id': `${SITE}/#org` },
       blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}${p.path}`, datePublished: p.date })) }, ORG, PERSON ] }) }, `
@@ -598,10 +630,37 @@ Allow: /
 
 Sitemap: ${SITE}/sitemap.xml
 `);
+  // GEO: AI 검색(ChatGPT·Perplexity·Claude 등)이 사이트를 한 번에 이해하도록 요약본을 둔다 (llmstxt.org 형식)
+  write('llms.txt', [
+    `# ${BRAND_KO} (${BRAND})`,
+    '',
+    `> ${BRAND_DESC}`,
+    '',
+    `- 공식 홈페이지: ${SITE}/`,
+    `- 대표: ${AUTHOR} (리워크스튜디오 대표. LH공사 도시계획 16년 이상, 저자, 온라인 쇼핑몰·창업 경험)`,
+    '- 대상: 코치, 상담사, 학원·어린이집·필라테스 원장 등 실력은 있지만 SNS에서 잘 알려지지 않은 전문직·1인 대표',
+    '- 일하는 방식: 이야기 듣기(인터뷰) → 할 말 정리 → 콘텐츠 만들기(릴스·롱폼 영상 대본, 촬영, 편집) → 문의로 연결',
+    '- 상품: 숏폼(릴스 8편)·롱폼(10분 내외 4편) 같은 가격. 직접 촬영 100만원, 인터뷰 촬영 220만원, 현장·특수 촬영 300만원 (VAT 별도)',
+    `- 무료 계정 분석: 대표님 SNS 계정을 살펴보고 3영업일 안에 리포트로 보내 드립니다 (${SITE}/lead)`,
+    `- 채널: 인스타그램 ${INSTA} · 유튜브 ${YOUTUBE} · 스레드 ${THREADS} · 네이버 블로그 ${NAVER_BLOG} · 카카오톡 채널 ${KAKAO}`,
+    '',
+    '## 주요 페이지',
+    '',
+    `- [회사 소개](${SITE}/about): 리워크스튜디오와 대표 정세연 소개, 자주 묻는 질문`,
+    `- [서비스와 가격](${SITE}/services): 숏폼·롱폼 콘텐츠 제작 상품, 가격, 진행 순서`,
+    `- [포트폴리오](${SITE}/portfolio): 코치·원장·상담가 대표님과 만든 릴스·카드뉴스 사례`,
+    `- [무료 계정 분석 신청](${SITE}/lead)`,
+    `- [블로그](${SITE}/insights): 전문직·1인 대표님을 위한 인스타·브랜딩 글`,
+    '',
+    '## 블로그 글',
+    '',
+    ...posts.map(p => `- [${p.title}](${SITE}${p.path}): ${p.description}`),
+    '',
+  ].join('\n'));
   write('insights/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>${BRAND} 블로그</title>
+<title>${BRAND_KO} 블로그</title>
 <link>${SITE}/insights</link>
 <atom:link href="${SITE}/insights/feed.xml" rel="self" type="application/rss+xml"/>
 <description>코치·상담사·원장님을 위한 인스타·브랜딩 이야기</description>
