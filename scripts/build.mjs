@@ -19,7 +19,7 @@ const NAVER_BLOG = 'https://blog.naver.com/rework_studio';
 const YOUTUBE = 'https://www.youtube.com/@%EB%A6%AC%EC%9B%8C%ED%81%AC%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4';
 const THREADS = 'https://www.threads.com/@rework_studio99';
 const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Gothic+A1:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;700&display=swap';
-const ANALYTICS = "<!-- analytics -->\n<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>\n<script defer src=\"/_vercel/insights/script.js\"></script>\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-SNV7HETFL5\"></script>\n<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SNV7HETFL5');</script>";
+const ANALYTICS = "<!-- analytics -->\n<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>\n<script defer src=\"/_vercel/insights/script.js\"></script>\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-SNV7HETFL5\"></script>\n<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SNV7HETFL5');</script>\n<!-- meta-pixel -->\n<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1067008516415075');fbq('track','PageView');</script>\n<noscript><img height=\"1\" width=\"1\" style=\"display:none\" src=\"https://www.facebook.com/tr?id=1067008516415075&ev=PageView&noscript=1\"/></noscript>";
 
 // ---------- utils ----------
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -604,7 +604,18 @@ ${ctaBand()}
   let h = readFileSync(f, 'utf8');
   h = h.replace(/<header class="site-nav"[\s\S]*?<\/header>/, nav('lead'));
   if (!h.includes('<!-- analytics -->')) h = h.replace('</head>', ANALYTICS + '\n</head>');
+  else if (!h.includes('<!-- meta-pixel -->')) h = h.replace('</head>', "<!-- meta-pixel -->\n<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1067008516415075');fbq('track','PageView');</script>\n<noscript><img height=\"1\" width=\"1\" style=\"display:none\" src=\"https://www.facebook.com/tr?id=1067008516415075&ev=PageView&noscript=1\"/></noscript>" + '\n</head>');
   writeFileSync(f, h, 'utf8');
+}
+// ---------- 광고용 상담 신청 페이지(/consult) 메뉴·픽셀 갱신 ----------
+{
+  const f = join(ROOT, 'consult', 'index.html');
+  if (existsSync(f)) {
+    let h = readFileSync(f, 'utf8');
+    h = h.replace(/<header class="site-nav"[\s\S]*?<\/header>/, nav('lead'));
+    if (!h.includes('<!-- meta-pixel -->')) h = h.replace('</head>', "<!-- meta-pixel -->\n<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1067008516415075');fbq('track','PageView');</script>\n<noscript><img height=\"1\" width=\"1\" style=\"display:none\" src=\"https://www.facebook.com/tr?id=1067008516415075&ev=PageView&noscript=1\"/></noscript>" + '\n</head>');
+    writeFileSync(f, h, 'utf8');
+  }
 }
 
 // ---------- sitemap / robots / feed ----------
